@@ -18,7 +18,7 @@ import { ScrollView, View, Text, StyleSheet } from 'react-native';
           setSectionPositions((prev) => ({ ...prev, features: y }));
         }}
       >
-        <Text style={styles.section}>Features</Text>
+        <Text style={[styles.section,styles.glow]}>Features</Text>
          {items.map((item, index) => (
         <View key={index} style={styles.listItem}>
           <Text style={styles.bullet}>{'\u2022'}</Text>
@@ -32,7 +32,6 @@ import { ScrollView, View, Text, StyleSheet } from 'react-native';
 }
 
 export {Features} ;
-
 
 const styles = StyleSheet.create({
   container: {
@@ -56,8 +55,8 @@ const styles = StyleSheet.create({
     paddingHorizontal:50,
   },
   bullet: {
-    fontSize: 18,
-    lineHeight: 22,
+    fontSize: 28,
+    lineHeight: 32,
     marginRight: 8,
     color: '#333',
   },
@@ -66,4 +65,35 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start', // Keeps the bullet aligned with the first line of text
     marginBottom: 8,
   },
+   section: {
+    fontSize:50,
+    textAlign:"center",
+    //paddingBottom:10,
+    fontFamily: 'BBHBogle_400Regular',
+    color: '#000',
+    paddingBottom:10,
+  },
+
+  glow: {
+  alignSelf: 'center',
+  justifyContent: 'center',
+  alignItems: 'center',
+  width: 200,
+  height: 100,
+  borderRadius: 50, // what gives it the circle feeling 
+  backgroundColor: '#fff',
+  padding: 20, // centers text in middle of circle 
+  marginBottom:20,
+  
+
+
+  boxShadow: '0px 5px 2px 2px rgba(11, 15, 19, 0.8)', // offset-x | offset-y | blur-radius | spread-radius | color
+},
+signature: {
+  color:"#000",
+  textAlign:"center",
+  fontFamily:"Splash_400Regular",
+  fontSize:30,
+  marginTop:20,
+}
   });

@@ -13,7 +13,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
 // Point this at your backend (use your machine's IP when testing on a physical device)
-//const API_URL = 'http://10.1.148.167:3000';
+const API_URL = 'http://10.1.148.167:3000';
 
 export default function LoginScreen({ navigation }) {
   const [email, setEmail] = useState('');
@@ -21,7 +21,7 @@ export default function LoginScreen({ navigation }) {
   const [loading, setLoading] = useState(false);
 
   
-  /*const handleLogin = async () => {
+  /*zconst handleLogin = async () => {
     if (!email || !password) {
       Alert.alert('Missing info', 'Please enter both email and password.');
       return;

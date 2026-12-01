@@ -1,6 +1,7 @@
 import React from 'react';
 import { ThemeProvider, useTheme } from './components/ThemeContext';
 
+// Imported Fonts 
 import { useFonts } from 'expo-font';
 import { Manrope_400Regular, Manrope_700Bold } from '@expo-google-fonts/manrope';
 import { RockSalt_400Regular } from '@expo-google-fonts/rock-salt';
@@ -9,6 +10,8 @@ import { CarterOne_400Regular } from '@expo-google-fonts/carter-one';
 import { EricaOne_400Regular } from '@expo-google-fonts/erica-one';
 import { ChangaOne_400Regular } from '@expo-google-fonts/changa-one';
 import { ArchivoBlack_400Regular } from '@expo-google-fonts/archivo-black';
+import { BBHBogle_400Regular } from '@expo-google-fonts/bbh-bogle';
+import { Splash_400Regular } from '@expo-google-fonts/splash';
 
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -86,6 +89,8 @@ export default function App() {
     EricaOne_400Regular,
     ChangaOne_400Regular,
     ArchivoBlack_400Regular,
+    BBHBogle_400Regular,
+    Splash_400Regular,
   });
 
   if (!fontsLoaded) {

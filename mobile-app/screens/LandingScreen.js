@@ -12,6 +12,7 @@ import { Features } from '../components/Features';
  */
 const LandingScreen = () => {
  
+
   const scrollViewRef = useRef(null);
   const sectionPositions = useRef({}); // a ref, not state: saving a position shouldn't re-render
 
@@ -20,6 +21,7 @@ const LandingScreen = () => {
     sectionPositions.current[sectionKey] = event.nativeEvent.layout.y;
   };
 
+  // Scrolls the page down to a saved section
   const scrollToSection = (sectionKey) => {
     const yOffset = sectionPositions.current[sectionKey];
     if (yOffset !== undefined) {
@@ -32,7 +34,7 @@ const LandingScreen = () => {
       <ScrollView ref={scrollViewRef}>
         <Atelier_Text />
         <LandingBar onSelectSection={scrollToSection} />
-        <Hero/>
+        <Hero />
 
         <View onLayout={handleSectionLayout('about')}>
           <About />
@@ -45,6 +47,7 @@ const LandingScreen = () => {
     </View>
   );
 };
+
 
 export { LandingScreen };
 

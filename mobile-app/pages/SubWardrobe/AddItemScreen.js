@@ -105,7 +105,7 @@ export default function AddItemScreen({ route, navigation }) {
         onChangeText={setColor}
       />
       <TextInput // fourth text box 
-        style={[styles.input, styles.textArea, isDark ? styles.inputDark : styles.input]}
+        style={[styles.input,styles.textArea, isDark ? styles.inputDark : styles.input]}
         placeholder="Description (e.g. material, fit, occasion)"
         value={description}
         onChangeText={setDescription}
@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 16,
   },
-  placeholderText: { color: '#888' },
+  placeholderText: { color: '#000' },
   placeholderDarkText: { color: '#fff' },
   input: {
     borderWidth: 1,
@@ -158,6 +158,7 @@ const styles = StyleSheet.create({
     padding: 14,
     marginBottom: 12,
     fontSize: 16,
+    color:"#000"
   },
   inputDark: {
     borderWidth: 1,
