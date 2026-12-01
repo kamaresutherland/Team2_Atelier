@@ -11,6 +11,7 @@ app.use('/auth', authRouter);
 app.use('/items', require('./washNeeded'));
 app.use('/items', require('./editItem'));
 app.use('/items', require('./statsItems'));
+app.use('/items', require('./searchItems'));
 app.use('/items', itemsRouter);
 app.use('/items', require('./wearStatus'));
 
