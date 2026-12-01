@@ -1,60 +1,110 @@
-import React, { useState } from 'react';
+/*
+ * Closet app: login screen (React Native)
+ *
+ * Styled to match the sign-up screen: same colors, brand banner, card and inputs.
+ * Uses only core React Native components, so there is nothing extra to install.
+ */
+import React, { useRef, useState } from 'react';
 import {
-  View,
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
   Text,
   TextInput,
-  TouchableOpacity,
-  StyleSheet,
-  ActivityIndicator,
-  Alert,
+  View,
+  useColorScheme,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { API_URL } from '../config';
 
+const THEMES = {
+  light: {
+    bg: '#EDEFF3', panel: '#FFFFFF', ink: '#1B2030', muted: '#5B6275', line: '#C9CFDB',
+    accent: '#2B4C7E', accentInk: '#FFFFFF', err: '#B3261E', ok: '#1E7A4C',
+    brandBg: '#2B4C7E', brandInk: '#F2F5FB', seam: 'rgba(242,245,251,0.55)',
+  },
+  dark: {
+    bg: '#12151C', panel: '#1A1F2A', ink: '#EEF0F5', muted: '#9AA3B5', line: '#344058',
+    accent: '#8FB0E8', accentInk: '#0F1624', err: '#FF8A80', ok: '#6FD3A0',
+    brandBg: '#22385C', brandInk: '#F2F5FB', seam: 'rgba(242,245,251,0.5)',
+  },
+};
 
+function Field({ label, theme, error, children }) {
+  return (
+    <View style={styles.field}>
+      <Text style={[styles.label, { color: theme.ink }]}>{label}</Text>
+      {children}
+      {error ? (
+        <Text style={[styles.small, { color: theme.err }]} accessibilityLiveRegion="polite">
+          {error}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
 
-// Point this at your backend (use your machine's IP when testing on a physical device)
-const API_URL = 'http://10.1.148.167:3000';
+function PasswordInput({ theme, value, onChangeText, inputRef, onSubmitEditing, returnKeyType, label, hasError }) {
+  const [shown, setShown] = useState(false);
+  return (
+    <View style={styles.inputRow}>
+      <TextInput
+        ref={inputRef}
+        value={value}
+        onChangeText={onChangeText}
+        onSubmitEditing={onSubmitEditing}
+        returnKeyType={returnKeyType}
+        secureTextEntry={!shown}
+        autoCapitalize="none"
+        autoCorrect={false}
+        autoComplete="current-password"
+        textContentType="password"
+        accessibilityLabel={label}
+        style={[
+          styles.input,
+          styles.inputWithButton,
+          { color: theme.ink, borderColor: hasError ? theme.err : theme.line },
+        ]}
+      />
+      <Pressable
+        onPress={() => setShown((s) => !s)}
+        accessibilityRole="button"
+        accessibilityLabel={shown ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`}
+        hitSlop={8}
+        style={styles.toggle}
+      >
+        <Text style={[styles.toggleText, { color: theme.accent }]}>{shown ? 'Hide' : 'Show'}</Text>
+      </Pressable>
+    </View>
+  );
+}
 
-export default function LoginScreen({ navigation }) {
-  const [email, setEmail] = useState('');
+/**
+ * Login screen. Sends the email and password to the backend, saves the
+ * returned token, then opens the logged-in part of the app.
+ * @param {Object} props
+ * @param {Object} props.navigation - React Navigation object, passed in automatically.
+ * @param {Object} props.route - Holds an optional email passed from the sign-up screen.
+ */
+export default function LoginScreen({ navigation, route }) {
+  const theme = THEMES[useColorScheme() === 'dark' ? 'dark' : 'light'];
+
+  const [email, setEmail] = useState(route?.params?.email ?? '');
   const [password, setPassword] = useState('');
+  const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  
-  /*zconst handleLogin = async () => {
-    if (!email || !password) {
-      Alert.alert('Missing info', 'Please enter both email and password.');
-      return;
-    }
+  const emailRef = useRef(null);
+  const passRef = useRef(null);
 
-    setLoading(true);
-    try {
-      const response = await fetch(`${API_URL}/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
-      });
 
-      const data = await response.json();
 
-      if (!response.ok) {
-        Alert.alert('Login failed', data.error || 'Something went wrong');
-        return;
-      }
-
-      // Store the token for authenticated requests later (closet, outfits, etc.)
-      await AsyncStorage.setItem('authToken', data.token);
-      await AsyncStorage.setItem('user', JSON.stringify(data.user));
-
-      navigation.replace('Home');
-    } catch (err) {
-      Alert.alert('Network error', 'Could not reach the server. Is it running?');
-    } finally {
-      setLoading(false);
-    }
-  }; */
-
-    const handleLogin = () => {
+   const handleLogin = () => {
     if (!email || !password) {
       Alert.alert('Missing info', 'Please enter both email and password.');
       return;
@@ -63,61 +113,160 @@ export default function LoginScreen({ navigation }) {
     navigation.replace('Blank');
   };
 
+  /*const handleLogin = async () => {
+    if (loading) return;
+    setFormError('');
+    const next = {
+      email: email.trim() ? '' : 'Enter your email.',
+      password: password ? '' : 'Enter your password.',
+    };
+    setErrors(next);
+    if (next.email) return emailRef.current?.focus();
+    if (next.password) return passRef.current?.focus();
+
+    setLoading(true);
+    try {
+      const response = await fetch(`${API_URL}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim(), password }),
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        setFormError(data.error || 'Something went wrong. Please try again.');
+        return;
+      }
+
+      // Store the token for authenticated requests later (closet, outfits, etc.)
+      await AsyncStorage.setItem('authToken', data.token);
+      await AsyncStorage.setItem('user', JSON.stringify(data.user));
+
+      navigation.replace('Blank');
+    } catch (err) {
+      setFormError('Could not reach the server. Is it running?');
+    } finally {
+      setLoading(false);
+    }
+  };*/
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Atelier</Text>
-      <Text style={styles.subtitle}>Welcome back</Text>
+    <KeyboardAvoidingView
+      style={[styles.flex, { backgroundColor: theme.bg }]}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
+      <StatusBar barStyle={theme.bg === THEMES.dark.bg ? 'light-content' : 'dark-content'} />
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        keyboardShouldPersistTaps="handled"
+        contentInsetAdjustmentBehavior="automatic"
+      >
 
-      <TextInput
-        style={styles.input}
-        placeholder="Email"
-        autoCapitalize="none"
-        keyboardType="email-address"
-        value={email}
-        onChangeText={setEmail}
-      />
-      <TextInput
-        style={styles.input}
-        placeholder="Password"
-        secureTextEntry
-        value={password}
-        onChangeText={setPassword}
-      />
+        <View style={[styles.card, { backgroundColor: theme.panel, borderColor: theme.line }]}>
+          <Text style={[styles.title, { color: theme.ink }]} accessibilityRole="header">
+            Welcome back
+          </Text>
+          <Text style={[styles.sub, { color: theme.muted }]}>
+            Log in to see your digital closet.
+          </Text>
 
-      <TouchableOpacity style={styles.button} onPress={handleLogin} disabled={loading}>
-        {loading ? (
-          <ActivityIndicator color="#fff" />
-        ) : (
-          <Text style={styles.buttonText}>Log In</Text>
-        )}
-      </TouchableOpacity>
+          {formError ? (
+            <View style={[styles.formError, { borderColor: theme.err }]} accessibilityLiveRegion="assertive">
+              <Text style={{ color: theme.err, fontSize: 15 }}>{formError}</Text>
+            </View>
+          ) : null}
 
-      <TouchableOpacity onPress={() => navigation.navigate('SignUp')}>
-        <Text style={styles.link}>Don't have an account? Sign up</Text>
-      </TouchableOpacity>
-    </View>
+          <Field label="Email" theme={theme} error={errors.email}>
+            <TextInput
+              ref={emailRef}
+              value={email}
+              onChangeText={setEmail}
+              onSubmitEditing={() => passRef.current?.focus()}
+              returnKeyType="next"
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="email"
+              textContentType="emailAddress"
+              keyboardType="email-address"
+              accessibilityLabel="Email"
+              style={[styles.input, { color: theme.ink, borderColor: errors.email ? theme.err : theme.line }]}
+            />
+          </Field>
+
+          <Field label="Password" theme={theme} error={errors.password}>
+            <PasswordInput
+              theme={theme}
+              label="Password"
+              value={password}
+              onChangeText={setPassword}
+              inputRef={passRef}
+              returnKeyType="done"
+              onSubmitEditing={handleLogin}
+              hasError={!!errors.password}
+            />
+          </Field>
+
+          <Pressable
+            onPress={handleLogin}
+            disabled={loading}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: loading, busy: loading }}
+            style={[styles.button, { backgroundColor: theme.accent, opacity: loading ? 0.7 : 1 }]}
+          >
+            {loading ? (
+              <ActivityIndicator color={theme.accentInk} />
+            ) : (
+              <Text style={[styles.buttonText, { color: theme.accentInk }]}>Log in</Text>
+            )}
+          </Pressable>
+
+          <Pressable onPress={() => navigation.navigate('SignUp')} accessibilityRole="link" hitSlop={8}>
+            <Text style={[styles.link, { color: theme.accent }]}>Don’t have an account? Sign up</Text>
+          </Pressable>
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', padding: 24, backgroundColor: '#fff' },
-  title: { fontSize: 32, fontWeight: 'bold', textAlign: 'center', marginBottom: 4 },
-  subtitle: { fontSize: 16, color: '#666', textAlign: 'center', marginBottom: 32 },
+  flex: { flex: 1 },
+  scroll: {
+    padding: 16,
+    paddingTop: 16 + (Platform.OS === 'android' ? StatusBar.currentHeight || 0 : 0),
+    gap: 16,
+  },
+  brand: { borderRadius: 20, padding: 10 },
+  seam: { borderWidth: 2, borderStyle: 'dashed', borderRadius: 12, padding: 20, gap: 8 },
+  brandTitle: { fontSize: 22, fontWeight: '700', lineHeight: 27 },
+  brandBody: { fontSize: 15, lineHeight: 21, opacity: 0.92 },
+  card: { borderWidth: 1, borderRadius: 20, padding: 22 },
+  title: { fontSize: 28, fontWeight: '700', lineHeight: 33, marginBottom: 4 },
+  sub: { fontSize: 15, lineHeight: 21, marginBottom: 22 },
+  field: { marginBottom: 16 },
+  label: { fontSize: 15, fontWeight: '600', marginBottom: 6 },
+  inputRow: { justifyContent: 'center' },
   input: {
-    borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 8,
-    padding: 14,
-    marginBottom: 14,
+    borderWidth: 1.5,
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    minHeight: 48,
     fontSize: 16,
   },
+  inputWithButton: { paddingRight: 72 },
+  toggle: { position: 'absolute', right: 8, paddingHorizontal: 8, paddingVertical: 8 },
+  toggleText: { fontSize: 14, fontWeight: '600' },
+  small: { fontSize: 14, lineHeight: 20, marginTop: 6 },
   button: {
-    backgroundColor: '#4A3728',
-    borderRadius: 8,
-    padding: 14,
+    minHeight: 50,
+    borderRadius: 10,
     alignItems: 'center',
-    marginTop: 8,
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+    marginTop: 4,
   },
-  buttonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
-  link: { color: '#4A3728', textAlign: 'center', marginTop: 20 },
+  buttonText: { fontSize: 16, fontWeight: '700' },
+  link: { fontSize: 15, fontWeight: '600', textAlign: 'center', marginTop: 20 },
+  formError: { borderWidth: 1.5, borderRadius: 10, padding: 12, marginBottom: 14 },
 });

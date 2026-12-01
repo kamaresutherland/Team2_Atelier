@@ -18,7 +18,9 @@ import { ScrollView, View, Text, StyleSheet } from 'react-native';
           setSectionPositions((prev) => ({ ...prev, features: y }));
         }}
       >
-        <Text style={[styles.section,styles.glow]}>Features</Text>
+        <View style={styles.glow}>
+          <Text style={styles.section}>Features</Text>
+          </View>
          {items.map((item, index) => (
         <View key={index} style={styles.listItem}>
           <Text style={styles.bullet}>{'\u2022'}</Text>
@@ -48,12 +50,6 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     color: '#333',
   },
-   section: {
-    color:"#000",
-    fontSize:20,
-    textAlign:"center",
-    paddingHorizontal:50,
-  },
   bullet: {
     fontSize: 28,
     lineHeight: 32,
@@ -66,7 +62,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
    section: {
-    fontSize:50,
+    fontSize:45,
     textAlign:"center",
     //paddingBottom:10,
     fontFamily: 'BBHBogle_400Regular',
@@ -85,8 +81,6 @@ const styles = StyleSheet.create({
   padding: 20, // centers text in middle of circle 
   marginBottom:20,
   
-
-
   boxShadow: '0px 5px 2px 2px rgba(11, 15, 19, 0.8)', // offset-x | offset-y | blur-radius | spread-radius | color
 },
 signature: {

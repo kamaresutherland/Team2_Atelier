@@ -4,17 +4,14 @@
  * Uses only core React Native components, so there is nothing extra to install.
  *
  * Usage:
- *   import SignUpScreen from './SignUpScreen';
+ *   Register it as a screen in the navigator (it receives `navigation` automatically):
+ *   <Stack.Screen name="SignUp" component={SignUpScreen} />
  *
- *   <SignUpScreen
- *     onSignUp={async ({ username, password }) => {
- *       // Call your API here. Throw an Error with a readable message to show it on the form,
- *       // e.g. throw new Error('That username is taken.');
- *     }}
- *     onComplete={({ username }) => navigation.replace('Closet')}
- *   />
+ *   Optionally pass an onSignUp function to call your API. Throw an Error with a
+ *   readable message to show it on the form, e.g. throw new Error('An account with that email already exists.');
  *
- * 
+ * After the account is created, the welcome card appears. Its button sends the user
+ * to the "Login" screen, with the new email passed along so it can be prefilled.
  */
 import React, { useRef, useState } from 'react';
 import {
@@ -31,6 +28,8 @@ import {
   useColorScheme,
 } from 'react-native';
 
+import { API_URL } from '../config';
+
 const THEMES = {
   light: {
     bg: '#EDEFF3', panel: '#FFFFFF', ink: '#1B2030', muted: '#5B6275', line: '#C9CFDB',
@@ -44,7 +43,7 @@ const THEMES = {
   },
 };
 
-const USERNAME_RE = /^[A-Za-z0-9._]{3,20}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const passwordRules = (v) => [
   { key: 'len', label: 'At least 8 characters', met: v.length >= 8 },
@@ -52,8 +51,24 @@ const passwordRules = (v) => [
   { key: 'num', label: 'At least one number', met: /\d/.test(v) },
 ];
 
-// Placeholder so the screen works on its own. Replace with a real API call via the onSignUp prop.
-const defaultSignUp = () => new Promise((resolve) => setTimeout(resolve, 700));
+/**
+ * Sends the new account to the backend.
+ * Throws an Error with a readable message if signup fails.
+ * @param {{ email: string, password: string }} account - The details to register.
+ * @returns {Promise<Object>} The backend's response data.
+ */
+const signUpWithBackend = async ({ email, password }) => {
+  const response = await fetch(`${API_URL}/auth/signup`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password }),
+  });
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error(data.error || data.message || 'We couldn’t create your account.');
+  }
+  return data;
+};
 
 function Field({ label, theme, error, hint, children }) {
   return (
@@ -106,10 +121,17 @@ function PasswordInput({ theme, value, onChangeText, inputRef, onSubmitEditing, 
   );
 }
 
-export default function SignUpScreen({ onSignUp = defaultSignUp, onComplete }) {
+/**
+ * Sign-up screen. Validates the form, creates the account through onSignUp,
+ * then shows a welcome card whose button navigates to the Login screen.
+ * @param {Object} props
+ * @param {Object} props.navigation - React Navigation object, passed in automatically.
+ * @param {Function} [props.onSignUp] - Async function that creates the account.
+ */
+export default function SignUpScreen({ navigation, onSignUp = signUpWithBackend }) {
   const theme = THEMES[useColorScheme() === 'dark' ? 'dark' : 'light'];
 
-  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [errors, setErrors] = useState({});
@@ -119,12 +141,12 @@ export default function SignUpScreen({ onSignUp = defaultSignUp, onComplete }) {
 
   const passRef = useRef(null);
   const confirmRef = useRef(null);
-  const userRef = useRef(null);
+  const emailRef = useRef(null);
 
-  const checkUsername = (v = username) => {
+  const checkEmail = (v = email) => {
     const t = v.trim();
-    if (!t) return 'Enter a username.';
-    if (!USERNAME_RE.test(t)) return 'Use 3 to 20 letters, numbers, periods, or underscores.';
+    if (!t) return 'Enter your email.';
+    if (!EMAIL_RE.test(t)) return 'Enter a valid email address.';
     return '';
   };
   const checkPassword = (v = password) => {
@@ -142,16 +164,16 @@ export default function SignUpScreen({ onSignUp = defaultSignUp, onComplete }) {
   const handleSubmit = async () => {
     if (loading) return;
     setFormError('');
-    const next = { username: checkUsername(), password: checkPassword(), confirm: checkConfirm() };
+    const next = { email: checkEmail(), password: checkPassword(), confirm: checkConfirm() };
     setErrors(next);
-    if (next.username) return userRef.current?.focus();
+    if (next.email) return emailRef.current?.focus();
     if (next.password) return passRef.current?.focus();
     if (next.confirm) return confirmRef.current?.focus();
 
     setLoading(true);
     try {
-      await onSignUp({ username: username.trim(), password });
-      setDoneUser(username.trim());
+      await onSignUp({ email: email.trim(), password });
+      setDoneUser(email.trim());
     } catch (err) {
       setFormError(err?.message || 'We couldn’t create your account. Check your connection and try again.');
     } finally {
@@ -173,16 +195,6 @@ export default function SignUpScreen({ onSignUp = defaultSignUp, onComplete }) {
         contentInsetAdjustmentBehavior="automatic"
       >
         {/* Brand banner: the dashed border is a nod to a garment seam */}
-        <View style={[styles.brand, { backgroundColor: theme.brandBg }]}>
-          <View style={[styles.seam, { borderColor: theme.seam }]}>
-            <Text style={[styles.brandTitle, { color: theme.brandInk }]} accessibilityRole="header">
-              Your whole closet, in your pocket.
-            </Text>
-            <Text style={[styles.brandBody, { color: theme.brandInk }]}>
-              Snap a photo of each piece, then let the app pick what’s clean and right for the day.
-            </Text>
-          </View>
-        </View>
 
         <View style={[styles.card, { backgroundColor: theme.panel, borderColor: theme.line }]}>
           {doneUser ? (
@@ -191,14 +203,14 @@ export default function SignUpScreen({ onSignUp = defaultSignUp, onComplete }) {
                 Welcome, {doneUser}
               </Text>
               <Text style={[styles.sub, { color: theme.muted }]}>
-                Your digital closet is ready. Start by taking a photo of something you wear often.
+                Your account is ready. Log in to start building your digital closet.
               </Text>
               <Pressable
-                onPress={() => onComplete && onComplete({ username: doneUser })}
+                onPress={() => navigation.replace('Login', { email: doneUser })}
                 accessibilityRole="button"
                 style={[styles.button, { backgroundColor: theme.accent }]}
               >
-                <Text style={[styles.buttonText, { color: theme.accentInk }]}>Add your first item</Text>
+                <Text style={[styles.buttonText, { color: theme.accentInk }]}>Go to log in</Text>
               </Pressable>
             </View>
           ) : (
@@ -207,7 +219,7 @@ export default function SignUpScreen({ onSignUp = defaultSignUp, onComplete }) {
                 Create your account
               </Text>
               <Text style={[styles.sub, { color: theme.muted }]}>
-                Pick a username and password to start your digital closet.
+                Enter your email and choose a password to start your digital closet.
               </Text>
 
               {formError ? (
@@ -217,25 +229,25 @@ export default function SignUpScreen({ onSignUp = defaultSignUp, onComplete }) {
               ) : null}
 
               <Field
-                label="Username"
+                label="Email"
                 theme={theme}
-                error={errors.username}
-                hint="3 to 20 characters: letters, numbers, periods, or underscores."
+                error={errors.email}
+                hint="Use the email you will log in with."
               >
                 <TextInput
-                  ref={userRef}
-                  value={username}
-                  onChangeText={setUsername}
-                  onBlur={() => username && setError('username', checkUsername())}
+                  ref={emailRef}
+                  value={email}
+                  onChangeText={setEmail}
+                  onBlur={() => email && setError('email', checkEmail())}
                   onSubmitEditing={() => passRef.current?.focus()}
                   returnKeyType="next"
                   autoCapitalize="none"
                   autoCorrect={false}
-                  autoComplete="username-new"
-                  textContentType="username"
-                  maxLength={20}
-                  accessibilityLabel="Username"
-                  style={[styles.input, { color: theme.ink, borderColor: errors.username ? theme.err : theme.line }]}
+                  autoComplete="email"
+                  textContentType="emailAddress"
+                  keyboardType="email-address"
+                  accessibilityLabel="Email"
+                  style={[styles.input, { color: theme.ink, borderColor: errors.email ? theme.err : theme.line }]}
                 />
               </Field>
 

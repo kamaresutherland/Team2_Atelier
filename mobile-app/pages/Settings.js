@@ -28,9 +28,16 @@ const Settings = () => {
 
       <ScrollView contentContainerStyle={styles.content}>
        {/* <ThemeToggle /> */}
+       <View style= {[isDark ? styles.darkGlow : styles.glow]}>
         <TouchableOpacity onPress={() => navigation.navigate('Preferences')}>
           <Text style={[styles.text, isDark ? styles.textDark : styles.text]}>Preferences</Text>
         </TouchableOpacity>
+        </View>
+        <View style= {[isDark ? styles.darkGlow : styles.glow]}>
+         <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
+          <Text style={[styles.text, isDark ? styles.textDark : styles.text]}>Profile</Text>
+        </TouchableOpacity>
+        </View>
       </ScrollView>
     </View>
   );
@@ -69,11 +76,29 @@ const styles = StyleSheet.create({
   },
   text: {
     color: '#000',
-    fontSize: 30,
+    fontSize: 20,
     textAlign: 'center',
     fontFamily: 'Manrope_700Bold',
   },
   textDark: {
     color: '#fff',
   },
+   glow: {
+  alignSelf: 'center',
+  justifyContent: 'center',
+  alignItems: 'center',
+  backgroundColor: '#fff',
+  padding: 20, // centers text in middle of circle 
+  marginBottom:30,
+  boxShadow: '0px 2px 2px 2px rgba(11, 15, 19, 0.8)', // offset-x | offset-y | blur-radius | spread-radius | color
+},
+darkGlow: {
+  alignSelf: 'center',
+  justifyContent: 'center',
+  alignItems: 'center',
+  backgroundColor: '#091217',
+  padding: 20, // centers text in middle of circle 
+  marginBottom:30,
+  boxShadow: '0px 2px 2px 2px rgba(255, 255, 255, 0.8)', // offset-x | offset-y | blur-radius | spread-radius | color
+},
 });

@@ -24,6 +24,7 @@ import { Wardrobe } from './pages/Wardrobe';
 import { Stylist } from './pages/Stylist';
 import { Settings } from './pages/Settings';
 import { Preferences } from './pages/SubSettings/Preferences';
+import {Profile} from './pages/SubSettings/Profile';
 import SignUpScreen from './screens/NewSignUpScreen';
 import ClosetScreen from './pages/SubWardrobe/ClosetScreen';
 import AddItemScreen from './pages/SubWardrobe/AddItemScreen';
@@ -60,6 +61,11 @@ function AppNavigator() {
           name="Preferences"
           component={Preferences}
           options={{ title: 'Preferences', headerBackTitle: 'Back' }} // headerBack... is the back button
+        />
+        <Stack.Screen
+          name="Profile"
+          component={Profile}
+          options={{ title: 'Profile', headerBackTitle: 'Back' }} // headerBack... is the back button
         />
         <Stack.Screen
           name="Closet"

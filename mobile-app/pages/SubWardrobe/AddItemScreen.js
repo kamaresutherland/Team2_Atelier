@@ -12,8 +12,7 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTheme } from '../../components/ThemeContext';
-
-const API_URL = 'http://localhost:3000';
+import { API_URL } from '../../config';
 
 // Expects navigation to have already picked an image and passed its URL
 // (e.g. from Gavin's ClosetCameraScreen) via route.params.imageUrl.

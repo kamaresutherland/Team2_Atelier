@@ -14,7 +14,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
 import { useTheme } from '../../components/ThemeContext';
 
-const API_URL = 'http://localhost:3000';
+import { API_URL } from '../../config';
 
 // Colors for the status badge so worn and dirty items stand out from clean ones.
 const STATUS_COLORS = {
