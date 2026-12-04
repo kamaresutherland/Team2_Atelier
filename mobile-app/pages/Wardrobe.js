@@ -1,9 +1,32 @@
-import React from 'react';
-import { View, Text, ScrollView, StyleSheet,TouchableOpacity } from 'react-native';
+import React, { useCallback, useRef } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
+import { Animated,View, Text, ScrollView, StyleSheet,TouchableOpacity } from 'react-native';
 import { useTheme } from '../components/ThemeContext';
 //import { NavBar } from '../components/Navbar';
 
 import { useNavigation } from '@react-navigation/native'; 
+
+const FadeInView = ({ style, children }) => {
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+
+  // Runs every time the screen comes into focus, not just the first time
+  useFocusEffect(
+    useCallback(() => {
+      fadeAnim.setValue(0); // start invisible again
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 2000,
+        useNativeDriver: true,
+      }).start();
+    }, [fadeAnim])
+  );
+
+  return (
+    <Animated.View style={[style, { opacity: fadeAnim }]}>
+      {children}
+    </Animated.View>
+  );
+};
 
 
 /**
@@ -23,17 +46,22 @@ const Wardrobe = () => {
   return (
     <View style={[styles.container, isDark && styles.containerDark]}>
       {/* Page title bar */}
-      <View style={[styles.titleBar, isDark ? styles.titleBarDark : styles.titleBarLight]}>
-        <Text style={[styles.heading, isDark && styles.textDark]}>Wardrobe</Text>
-      </View>
-
+     
       {/*<NavBar theme={theme} />*/}
 
       <ScrollView contentContainerStyle={styles.content}>
-        <TouchableOpacity onPress={() => navigation.navigate('Closet')}>
+         <View style={styles.centerBox}>
+                <FadeInView
+                  style={styles.fade}>
+                  <Text style={isDark ? styles.headingDark : styles.heading}>
+                    Wardrobe
+                  </Text>
+                </FadeInView>
+              </View>
+        <TouchableOpacity onPress={() => navigation.navigate('Closet')} style={isDark ? styles.glowDark : styles.glow}>
                   <Text style={[styles.textLight, isDark ? styles.textDark : styles.textLight]}>Access you clothes here!</Text>
                 </TouchableOpacity>
-        <TouchableOpacity onPress={() => navigation.navigate('AddItem')}>
+        <TouchableOpacity onPress={() => navigation.navigate('AddItem')} style={isDark ? styles.glowDark : styles.glow}>
                   <Text style={[styles.textLight, isDark ? styles.textDark : styles.textLight]}>Add clothes here!</Text>
                 </TouchableOpacity>
       </ScrollView>
@@ -65,15 +93,56 @@ const styles = StyleSheet.create({
   heading: {
     color: '#000',
     textAlign: 'center',
-    fontSize: 45,
-    fontFamily: 'Manrope_700Bold',
+    fontSize: 30,
+    fontFamily: 'BBHBartle_400Regular',
+
+  },
+  headingDark: {
+    alignSelf:"center",
+    fontSize: 30,
+    fontWeight: 'bold',
+    color: '#fff',
+    fontFamily:'BBHBartle_400Regular',
   },
   textDark: {
     color: '#fff',
+    fontSize: 20,
     textAlign: 'center',
+    fontFamily: 'Manrope_700Bold',
   },
   textLight: {
-    color:"#000",
+    color: '#000',
+    fontSize: 15,
     textAlign: 'center',
-  }
+    fontFamily: 'Manrope_700Bold',
+  },
+  glow: {
+  alignSelf: 'center',
+  justifyContent: 'center',
+  alignItems: 'center',
+  backgroundColor: '#fff',
+  padding: 20, // centers text in middle of circle 
+  marginBottom:30,
+  boxShadow: '0px 2px 2px 2px rgba(11, 15, 19, 0.8)', // offset-x | offset-y | blur-radius | spread-radius | color
+},
+glowDark: {
+  alignSelf: 'center',
+  justifyContent: 'center',
+  alignItems: 'center',
+  backgroundColor: '#091217',
+  padding: 20, // centers text in middle of circle 
+  marginBottom:30,
+  boxShadow: '0px 2px 2px 2px rgba(255, 255, 255, 0.8)', // offset-x | offset-y | blur-radius | spread-radius | color
+},
+  fade: {
+  width: '100%',
+  paddingVertical: 24,
+  justifyContent: 'center',
+  marginTop:40
+},
+  centerBox: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

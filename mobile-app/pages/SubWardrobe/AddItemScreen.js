@@ -13,11 +13,13 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTheme } from '../../components/ThemeContext';
 import { API_URL } from '../../config';
+import ClosetCameraScreen from '../../screens/ClosetCameraScreen';
 
 // Expects navigation to have already picked an image and passed its URL
 // (e.g. from Gavin's ClosetCameraScreen) via route.params.imageUrl.
 export default function AddItemScreen({ route, navigation }) {
-  const { imageUrl } = route.params || {};
+  const { imageUrl: routeImageUrl } = route.params || {};
+  const [imageUrl, setImageUrl] = useState(routeImageUrl);
   const [itemName, setItemName] = useState('');
   const [category, setCategory] = useState('');
   const [color, setColor] = useState('');
@@ -81,37 +83,41 @@ export default function AddItemScreen({ route, navigation }) {
         <Image source={{ uri: imageUrl }} style={styles.preview} />
       ) : (
         <View style={[styles.placeholder, isDark ? styles.placeholderDark : styles.placeholder]}>
-          <Text style={[styles.placeholderText, isDark ? styles.placeholderDarkText : styles.placeholderText]}>No photo selected</Text>
+         <ClosetCameraScreen onPhotoPicked={setImageUrl} />
         </View>
       )}
 
       <TextInput // first text box
         style={[styles.input, isDark ? styles.inputDark : styles.input]}
         placeholder="Item name (e.g. Blue Denim Jacket)"
+        placeholderTextColor = {isDark ? "#FFF" : "#000"}
         value={itemName}
         onChangeText={setItemName}
       />
       <TextInput // second text box
         style={[styles.input, isDark ? styles.inputDark : styles.input]}
         placeholder="Category (e.g. Jacket, Shirt, Shoes)"
+        placeholderTextColor= {isDark ? "#FFF" : "#000"}
         value={category}
         onChangeText={setCategory}
       />
       <TextInput // third text box 
         style={[styles.input, isDark ? styles.inputDark : styles.input]}
-        placeholder="Color"
+        placeholder="Color" 
+        placeholderTextColor={isDark ? "#FFF" : "#000"}
         value={color}
         onChangeText={setColor}
       />
       <TextInput // fourth text box 
-        style={[styles.input,styles.textArea, isDark ? styles.inputDark : styles.input]}
+        style={[styles.input,styles.textArea,isDark ? styles.inputDark : styles.input]}
         placeholder="Description (e.g. material, fit, occasion)"
+        placeholderTextColor={isDark ? "#FFF" : "#000"}
         value={description}
         onChangeText={setDescription}
         multiline
       />
 
-      // save to closet button 
+        {/* save to closet button */}
       <TouchableOpacity style={[styles.button, isDark ? styles.buttonDark : styles.button]} onPress={handleSave} disabled={loading}>
         {loading ? (
           <ActivityIndicator color="#fff" />

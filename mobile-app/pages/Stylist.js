@@ -1,11 +1,33 @@
-import React from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import React, { useCallback, useRef } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
+import { Image, Animated, View, Text, ScrollView, StyleSheet } from 'react-native';
 import { useTheme } from '../components/ThemeContext';
-//import { NavBar } from '../components/Navbar';
 
-/**
- * Home page. Reads the shared theme; the theme can only be changed in Settings.
- */
+
+
+const FadeInView = ({ style, children }) => {
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+
+  // Runs every time the screen comes into focus, not just the first time
+  useFocusEffect(
+    useCallback(() => {
+      fadeAnim.setValue(0); // start invisible again
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 2000,
+        useNativeDriver: true,
+      }).start();
+    }, [fadeAnim])
+  );
+
+  return (
+    <Animated.View style={[style, { opacity: fadeAnim }]}>
+      {children}
+    </Animated.View>
+  );
+};
+
+// 2. Define Home cleanly
 const Stylist = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
@@ -13,19 +35,33 @@ const Stylist = () => {
   return (
     <View style={[styles.container, isDark && styles.containerDark]}>
       {/* Page title bar */}
-      <View style={[styles.titleBar, isDark ? styles.titleBarDark : styles.titleBarLight]}>
-        <Text style={[styles.heading, isDark && styles.textDark]}>Stylist</Text>
+      {/* Centered FadeInView */}
+     
+       <ScrollView contentContainerStyle={styles.content}>
+         <View style={styles.centerBox}>
+        <FadeInView
+          style={styles.fade}>
+          <Text style={isDark ? styles.headingDark : styles.heading}>
+            Stylist
+          </Text>
+        </FadeInView>
       </View>
-      {/*<NavBar theme={theme} />*/}
-
-      <ScrollView contentContainerStyle={styles.content}>
+      <Image
+      source={require('../assets/gifs/construction.gif')}
+      style={styles.gifs}
+      contentFit="contain"
+    />
+    <Text style={[isDark ? styles.textDark : styles.text]}>still in the works lol :0</Text>
+      
+        {/* Scrollable content goes here */}
       </ScrollView>
     </View>
   );
 };
 
-export {Stylist};
+export { Stylist };
 
+// 3. Completed StyleSheet
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -34,24 +70,55 @@ const styles = StyleSheet.create({
   containerDark: {
     backgroundColor: '#091217',
   },
-  titleBar: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 40,
-  },
-  titleBarLight: { backgroundColor: 'rgba(255,255,255,0.85)' },
-  titleBarDark: { backgroundColor: '#091217' },
-  content: {
-    padding: 16,
-  },
-  heading: {
-    color: '#000',
-    textAlign: 'center',
+  headingDark: {
+    alignSelf:"center",
     fontSize: 45,
-    fontFamily: 'Manrope_700Bold',
+    fontWeight: 'bold',
+    color: '#fff',
+    fontFamily:'BBHBartle_400Regular',
+
+  },
+   heading: {
+    alignSelf:"center",
+    fontSize:30 ,
+    fontWeight: 'bold',
+    color: '#000',
+    fontFamily:'BBHBartle_400Regular',
+  },
+   headingDark: {
+    alignSelf:"center",
+    fontSize: 30,
+    fontWeight: 'bold',
+    color: '#fff',
+    fontFamily:'BBHBartle_400Regular',
   },
   textDark: {
     color: '#fff',
+    textAlign:'center',
+
   },
+  text:{
+    color: '#000',
+    textAlign:'center',
+  },
+  centerBox: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  content: {
+    padding: 16,
+  },
+  fade: {
+  width: '100%',
+  paddingVertical: 24,
+  justifyContent: 'center',
+  marginTop:40,
+},
+gifs: {
+  width: 400, 
+  height: 400,
+  alignSelf:"center",
+  marginTop:30,
+},
 });

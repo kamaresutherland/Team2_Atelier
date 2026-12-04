@@ -12,6 +12,7 @@ import { ChangaOne_400Regular } from '@expo-google-fonts/changa-one';
 import { ArchivoBlack_400Regular } from '@expo-google-fonts/archivo-black';
 import { BBHBogle_400Regular } from '@expo-google-fonts/bbh-bogle';
 import { Splash_400Regular } from '@expo-google-fonts/splash';
+import { BBHBartle_400Regular } from '@expo-google-fonts/bbh-bartle';
 
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -28,6 +29,7 @@ import {Profile} from './pages/SubSettings/Profile';
 import SignUpScreen from './screens/NewSignUpScreen';
 import ClosetScreen from './pages/SubWardrobe/ClosetScreen';
 import AddItemScreen from './pages/SubWardrobe/AddItemScreen';
+//import ClosetCameraScreen from './screens/ClosetCameraScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -97,6 +99,7 @@ export default function App() {
     ArchivoBlack_400Regular,
     BBHBogle_400Regular,
     Splash_400Regular,
+    BBHBartle_400Regular,
   });
 
   if (!fontsLoaded) {

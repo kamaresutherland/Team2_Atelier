@@ -103,7 +103,7 @@ export default function LoginScreen({ navigation, route }) {
   const passRef = useRef(null);
 
 
-
+/*
    const handleLogin = () => {
     if (!email || !password) {
       Alert.alert('Missing info', 'Please enter both email and password.');
@@ -112,8 +112,8 @@ export default function LoginScreen({ navigation, route }) {
 
     navigation.replace('Blank');
   };
-
-  /*const handleLogin = async () => {
+*/
+  const handleLogin = async () => {
     if (loading) return;
     setFormError('');
     const next = {
@@ -148,7 +148,7 @@ export default function LoginScreen({ navigation, route }) {
     } finally {
       setLoading(false);
     }
-  };*/
+  };
 
   return (
     <KeyboardAvoidingView

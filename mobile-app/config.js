@@ -1,1 +1,2 @@
-export const API_URL = 'http://10.1.81.148:3000';
+ export const API_URL = 'http://10.1.76.18:3000';
+//export const API_URL = 'http://localhost:3000';

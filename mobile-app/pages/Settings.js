@@ -1,9 +1,33 @@
-import React from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
+import React, { useCallback, useRef } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
+import { Animated,View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '../components/ThemeContext';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { useNavigation } from '@react-navigation/native'; 
 
+
+
+const FadeInView = ({ style, children }) => {
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+
+  // Runs every time the screen comes into focus, not just the first time
+  useFocusEffect(
+    useCallback(() => {
+      fadeAnim.setValue(0); // start invisible again
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 2000,
+        useNativeDriver: true,
+      }).start();
+    }, [fadeAnim])
+  );
+
+  return (
+    <Animated.View style={[style, { opacity: fadeAnim }]}>
+      {children}
+    </Animated.View>
+  );
+};
 /**
  * Settings page. The only page where the theme can be changed.
  */
@@ -22,18 +46,24 @@ const Settings = () => {
   return (
     <View style={[styles.container, isDark && styles.containerDark]}>
       {/* Page title bar */}
-      <View style={[styles.titleBar, isDark ? styles.titleBarDark : styles.titleBarLight]}>
-        <Text style={[styles.heading, isDark && styles.headingDark]}>Settings</Text>
-      </View>
+     
 
       <ScrollView contentContainerStyle={styles.content}>
        {/* <ThemeToggle /> */}
-       <View style= {[isDark ? styles.darkGlow : styles.glow]}>
+        <View style={styles.centerBox}>
+               <FadeInView
+                 style={styles.fade}>
+                 <Text style={isDark ? styles.headingDark : styles.heading}>
+                   Settings
+                 </Text>
+               </FadeInView>
+             </View>
+       <View style= {[isDark ? styles.glowDark : styles.glow]}>
         <TouchableOpacity onPress={() => navigation.navigate('Preferences')}>
           <Text style={[styles.text, isDark ? styles.textDark : styles.text]}>Preferences</Text>
         </TouchableOpacity>
         </View>
-        <View style= {[isDark ? styles.darkGlow : styles.glow]}>
+        <View style= {[isDark ? styles.glowDark : styles.glow]}>
          <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
           <Text style={[styles.text, isDark ? styles.textDark : styles.text]}>Profile</Text>
         </TouchableOpacity>
@@ -53,14 +83,6 @@ const styles = StyleSheet.create({
   containerDark: {
     backgroundColor: '#091217',
   },
-  titleBar: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 40,
-  },
-  titleBarLight: { backgroundColor: 'rgba(255,255,255,0.85)' },
-  titleBarDark: { backgroundColor: '#091217' },
   content: {
     padding: 16,
     alignItems: 'center',
@@ -68,20 +90,26 @@ const styles = StyleSheet.create({
   heading: {
     color: '#000',
     textAlign: 'center',
-    fontSize: 45,
-    fontFamily: 'Manrope_700Bold',
+    fontSize: 30,
+    fontFamily: 'BBHBartle_400Regular',
   },
   headingDark: {
     color: '#fff',
+    textAlign: 'center',
+    fontSize: 30,
+    fontFamily: 'BBHBartle_400Regular',
   },
   text: {
     color: '#000',
-    fontSize: 20,
+    fontSize: 15,
     textAlign: 'center',
     fontFamily: 'Manrope_700Bold',
   },
   textDark: {
     color: '#fff',
+    fontSize: 15,
+    textAlign: 'center',
+    fontFamily: 'Manrope_700Bold',
   },
    glow: {
   alignSelf: 'center',
@@ -92,7 +120,7 @@ const styles = StyleSheet.create({
   marginBottom:30,
   boxShadow: '0px 2px 2px 2px rgba(11, 15, 19, 0.8)', // offset-x | offset-y | blur-radius | spread-radius | color
 },
-darkGlow: {
+glowDark: {
   alignSelf: 'center',
   justifyContent: 'center',
   alignItems: 'center',
@@ -101,4 +129,15 @@ darkGlow: {
   marginBottom:30,
   boxShadow: '0px 2px 2px 2px rgba(255, 255, 255, 0.8)', // offset-x | offset-y | blur-radius | spread-radius | color
 },
+  fade: {
+  width: '100%',
+  paddingVertical: 24,
+  justifyContent: 'center',
+  marginTop:40,
+},
+ centerBox: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { View, ScrollView, StyleSheet } from 'react-native';
+import { View, ScrollView, StyleSheet, Text} from 'react-native';
 import { useTheme } from '../components/ThemeContext';
 import { LandingBar, Atelier_Text } from '../components/LandingBar';
 import Hero from '../components/Hero';
@@ -30,7 +30,7 @@ const LandingScreen = () => {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={styles.screen}>
       <ScrollView ref={scrollViewRef}>
         <Atelier_Text />
         <LandingBar onSelectSection={scrollToSection} />
@@ -43,6 +43,8 @@ const LandingScreen = () => {
         <View onLayout={handleSectionLayout('features')}>
           <Features />
         </View>
+
+       
       </ScrollView>
     </View>
   );
@@ -52,11 +54,21 @@ const LandingScreen = () => {
 export { LandingScreen };
 
 const styles = StyleSheet.create({
-  container: {
+   screen: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#FFF', // Matches bottom section so overscroll looks seamless
   },
-  containerDark: {
-    backgroundColor: '#000',
+  topSection: {
+    backgroundColor: '#1E293B',
+    padding: 24,
+    minHeight: 350, // Controls where the color split happens
   },
+  bottomSection: {
+    backgroundColor: '#EFF6FF',
+    padding: 24,
+    minHeight: 600,
+  },
+  lightText: { color: '#F8FAFC', fontWeight: 'bold' },
+  darkText: { color: '#0F172A', fontWeight: 'bold' },
+ 
 });

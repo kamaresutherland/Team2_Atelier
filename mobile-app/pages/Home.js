@@ -1,11 +1,34 @@
-import React from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import React, { useCallback, useRef } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
+import { Image,Animated, View, Text, ScrollView, StyleSheet } from 'react-native';
 import { useTheme } from '../components/ThemeContext';
-//import { NavBar } from '../components/Navbar';
+import {WeatherScreen} from '../components/Weather';
 
-/**
- * Home page. Reads the shared theme; the theme can only be changed in Settings.
- */
+
+
+const FadeInView = ({ style, children }) => {
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+
+  // Runs every time the screen comes into focus, not just the first time
+  useFocusEffect(
+    useCallback(() => {
+      fadeAnim.setValue(0); // start invisible again
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 2000,
+        useNativeDriver: true,
+      }).start();
+    }, [fadeAnim])
+  );
+
+  return (
+    <Animated.View style={[style, { opacity: fadeAnim }]}>
+      {children}
+    </Animated.View>
+  );
+};
+
+// 2. Define Home cleanly
 const Home = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
@@ -13,20 +36,34 @@ const Home = () => {
   return (
     <View style={[styles.container, isDark && styles.containerDark]}>
       {/* Page title bar */}
-      <View style={[styles.titleBar, isDark ? styles.titleBarDark : styles.titleBarLight]}>
-        <Text style={[styles.heading, isDark && styles.textDark]}>Home</Text>
-      </View>
-
-      {/*<NavBar theme={theme} />*/}
-
+      {/* Centered FadeInView */}
       <ScrollView contentContainerStyle={styles.content}>
+          <View style={styles.centerBox}>
+        <FadeInView
+          style={styles.fade}>
+          <Text style={isDark ? styles.headingDark : styles.heading}>
+            WELCOME
+          </Text>
+        </FadeInView>
+      </View>
+    <Image
+      source={require('../assets/images/logo.png')}
+      style={styles.image}
+      contentFit="contain"
+    />
+      <Text style={isDark ? styles.textDark : styles.text}>Good Morning, User!</Text>
+       
+      
+      <WeatherScreen/>
+        
       </ScrollView>
     </View>
   );
 };
 
-export {Home};
+export { Home };
 
+// 3. Completed StyleSheet
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -35,24 +72,50 @@ const styles = StyleSheet.create({
   containerDark: {
     backgroundColor: '#091217',
   },
-  titleBar: {
+  headingDark: {
+    alignSelf:"center",
+    fontSize: 38,
+    fontWeight: 'bold',
+    color: '#fff',
+    fontFamily:'BBHBartle_400Regular',
+  },
+   heading: {
+    alignSelf:"center",
+    fontSize:38 ,
+    fontWeight: 'bold',
+    color: '#000',
+    fontFamily:'BBHBartle_400Regular',
+  },
+   textDark: {
+    color: '#fff',
+    textAlign:'center',
+    paddingBottom:40,
+  },
+  text:{
+    color: '#000',
+    textAlign:'center', 
+    paddingBottom:0,
+    fontWeight:"bold",
+  },
+  centerBox: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 40,
   },
-  titleBarLight: { backgroundColor: 'rgba(255,255,255,0.85)' },
-  titleBarDark: { backgroundColor: '#091217' },
   content: {
     padding: 16,
   },
-  heading: {
-    color: '#000',
-    textAlign: 'center',
-    fontSize: 45,
-    fontFamily: 'Manrope_700Bold',
-  },
-  textDark: {
-    color: '#fff',
-  },
+  fade: {
+  width: '120%',
+  paddingVertical: 24,
+  justifyContent: 'center',
+   // don't delete since it puts welcome towards the middle 
+},
+image:{
+  width:300,
+  height:300,
+  alignSelf:"center",
+  borderWidth:5,
+  marginBottom:20,
+}
 });

@@ -2,54 +2,60 @@ import React, { useState } from 'react';
 import { View, Text, Button, Image, FlatList, StyleSheet, Alert } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 
-export default function ClosetCameraScreen() {
+// after
+export default function ClosetCameraScreen({ onPhotoPicked }) {
   const [closetItems, setClosetItems] = useState([]);
 
   const addItem = (uri) => {
     setClosetItems((prev) => [...prev, { id: Date.now().toString(), uri }]);
   };
+const takePhoto = async () => {
+  const permission = await ImagePicker.requestCameraPermissionsAsync();
+  if (permission.status !== 'granted') {
+    Alert.alert(
+      'Permission required',
+      'Camera access is needed to take photos of your clothes.'
+    );
+    return;
+  }
 
-  const takePhoto = async () => {
-    const permission = await ImagePicker.requestCameraPermissionsAsync();
-    if (permission.status !== 'granted') {
-      Alert.alert(
-        'Permission required',
-        'Camera access is needed to take photos of your clothes.'
-      );
-      return;
-    }
+  const result = await ImagePicker.launchCameraAsync({
+    mediaTypes: ImagePicker.MediaTypeOptions.Images,
+    quality: 0.5,
+    allowsEditing: true,
+    aspect: [3, 4],
+    base64: true,
+  });
 
-    const result = await ImagePicker.launchCameraAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      quality: 0.8,
-      allowsEditing: true,
-      aspect: [3, 4],
-    });
+  if (!result.canceled) {
+    const asset = result.assets[0];
+    addItem(asset.uri);
+    onPhotoPicked?.(`data:image/jpeg;base64,${asset.base64}`);
+  }
+};
 
-    if (!result.canceled) {
-      addItem(result.assets[0].uri);
-    }
-  };
+const pickFromGallery = async () => {
+  const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+  if (permission.status !== 'granted') {
+    Alert.alert(
+      'Permission required',
+      'Photo library access is needed to add existing photos.'
+    );
+    return;
+  }
 
-  const pickFromGallery = async () => {
-    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (permission.status !== 'granted') {
-      Alert.alert(
-        'Permission required',
-        'Photo library access is needed to add existing photos.'
-      );
-      return;
-    }
+  const result = await ImagePicker.launchImageLibraryAsync({
+    mediaTypes: ImagePicker.MediaTypeOptions.Images,
+    quality: 0.5,
+    base64: true,
+  });
 
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      quality: 0.8,
-    });
-
-    if (!result.canceled) {
-      addItem(result.assets[0].uri);
-    }
-  };
+  if (!result.canceled) {
+    const asset = result.assets[0];
+    addItem(asset.uri);
+    onPhotoPicked?.(`data:image/jpeg;base64,${asset.base64}`);
+  }
+};
 
   return (
     <View style={styles.container}>
