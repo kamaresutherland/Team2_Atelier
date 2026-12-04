@@ -23,6 +23,13 @@ async function getOrCreateWardrobe(userId) {
   return created.rows[0].id;
 }
 
+// Item ids are whole numbers. Anything else (like a word) skips the /:id route,
+// so it never blocks a path that another router mounted after this one handles.
+function onlyNumericId(req, res, next) {
+  if (/^\d{1,9}$/.test(req.params.id)) return next();
+  next('route');
+}
+
 // POST /items/add
 // Adds a clothing item with a picture and description to the user's closet.
 router.post('/add', requireAuth, async (req, res) => {
@@ -132,6 +139,32 @@ router.get('/summary', requireAuth, async (req, res) => {
   } catch (err) {
     console.error('Closet summary error:', err);
     res.status(500).json({ error: 'Something went wrong loading the closet summary' });
+  }
+});
+
+// GET /items/:id
+// Returns every detail of one clothing item, for an item detail screen.
+// Only finds the item if it's in the logged in user's wardrobe.
+router.get('/:id', onlyNumericId, requireAuth, async (req, res) => {
+  const itemId = Number(req.params.id);
+
+  try {
+    const result = await pool.query(
+      `SELECT ci.id, ci.item_name, ci.category, ci.color, ci.size, ci.status,
+              ci.wear_count, ci.image_url, ci.description, ci.date_added
+       FROM clothing_item ci
+       JOIN wardrobe w ON ci.wardrobe_id = w.id
+       WHERE ci.id = $1 AND w.user_id = $2`,
+      [itemId, req.userId]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: 'Item not found' });
+    }
+    res.json({ item: result.rows[0] });
+  } catch (err) {
+    console.error('View item error:', err);
+    res.status(500).json({ error: 'Something went wrong loading the item' });
   }
 });
 
