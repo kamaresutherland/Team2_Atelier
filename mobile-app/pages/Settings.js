@@ -1,6 +1,6 @@
 import React, { useCallback, useRef } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import { Animated,View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
+import { Image,Animated,View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '../components/ThemeContext';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { useNavigation } from '@react-navigation/native'; 
@@ -58,6 +58,11 @@ const Settings = () => {
                  </Text>
                </FadeInView>
              </View>
+               <Image
+      source={require('../assets/images/SettingsIcon.png')}
+      style={styles.icon}
+      contentFit="contain"
+    />
        <View style= {[isDark ? styles.glowDark : styles.glow]}>
         <TouchableOpacity onPress={() => navigation.navigate('Preferences')}>
           <Text style={[styles.text, isDark ? styles.textDark : styles.text]}>Preferences</Text>
@@ -139,5 +144,12 @@ glowDark: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  icon: {
+    borderRadius:5,
+    width:100,
+    height:100,
+    alignSelf:'center',
+    marginBottom:20,
   },
 });

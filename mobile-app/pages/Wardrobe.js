@@ -1,6 +1,6 @@
 import React, { useCallback, useRef } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import { Animated,View, Text, ScrollView, StyleSheet,TouchableOpacity } from 'react-native';
+import { Image,Animated,View, Text, ScrollView, StyleSheet,TouchableOpacity } from 'react-native';
 import { useTheme } from '../components/ThemeContext';
 //import { NavBar } from '../components/Navbar';
 
@@ -58,8 +58,15 @@ const Wardrobe = () => {
                   </Text>
                 </FadeInView>
               </View>
+                <Image
+      source={require('../assets/images/WardrobeIcon.png')}
+      style={styles.icon}
+      contentFit="contain"
+    />
+               <Text style={[styles.textLight, isDark ? styles.biotextDark : styles.biotextLight]}>Welcome to your personal wardrobe! Here you can access all your clothes, mark them as dirty, worn, or washed, and even add new ones!</Text>
         <TouchableOpacity onPress={() => navigation.navigate('Closet')} style={isDark ? styles.glowDark : styles.glow}>
                   <Text style={[styles.textLight, isDark ? styles.textDark : styles.textLight]}>Access you clothes here!</Text>
+                
                 </TouchableOpacity>
         <TouchableOpacity onPress={() => navigation.navigate('AddItem')} style={isDark ? styles.glowDark : styles.glow}>
                   <Text style={[styles.textLight, isDark ? styles.textDark : styles.textLight]}>Add clothes here!</Text>
@@ -106,7 +113,7 @@ const styles = StyleSheet.create({
   },
   textDark: {
     color: '#fff',
-    fontSize: 20,
+    fontSize: 15,
     textAlign: 'center',
     fontFamily: 'Manrope_700Bold',
   },
@@ -115,6 +122,20 @@ const styles = StyleSheet.create({
     fontSize: 15,
     textAlign: 'center',
     fontFamily: 'Manrope_700Bold',
+  },
+  biotextDark: {
+    color: '#fff',
+    fontSize: 13,
+    textAlign: 'center',
+    fontFamily: 'Manrope_700Bold',
+    marginBottom:40,
+  },
+  biotextLight: {
+    color: '#000',
+    fontSize: 13,
+    textAlign: 'center',
+    fontFamily: 'Manrope_700Bold',
+    marginBottom:40,
   },
   glow: {
   alignSelf: 'center',
@@ -144,5 +165,12 @@ glowDark: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+    icon: {
+    borderRadius:5,
+    width:100,
+    height:100,
+    alignSelf:'center',
+    marginBottom:20,
   },
 });

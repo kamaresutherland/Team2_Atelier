@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { View, ScrollView, StyleSheet, Text} from 'react-native';
+import { View, ScrollView, StyleSheet, Text } from 'react-native';
 import { useTheme } from '../components/ThemeContext';
 import { LandingBar, Atelier_Text } from '../components/LandingBar';
 import Hero from '../components/Hero';
@@ -11,8 +11,6 @@ import { Features } from '../components/Features';
  * and each section reports where it sits on the page.
  */
 const LandingScreen = () => {
- 
-
   const scrollViewRef = useRef(null);
   const sectionPositions = useRef({}); // a ref, not state: saving a position shouldn't re-render
 
@@ -43,18 +41,15 @@ const LandingScreen = () => {
         <View onLayout={handleSectionLayout('features')}>
           <Features />
         </View>
-
-       
       </ScrollView>
     </View>
   );
 };
 
-
 export { LandingScreen };
 
 const styles = StyleSheet.create({
-   screen: {
+  screen: {
     flex: 1,
     backgroundColor: '#FFF', // Matches bottom section so overscroll looks seamless
   },
@@ -70,5 +65,4 @@ const styles = StyleSheet.create({
   },
   lightText: { color: '#F8FAFC', fontWeight: 'bold' },
   darkText: { color: '#0F172A', fontWeight: 'bold' },
- 
 });

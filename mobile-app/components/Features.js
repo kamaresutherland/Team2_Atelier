@@ -1,7 +1,7 @@
 import React from 'react';
-import { Image,View, Text, StyleSheet } from 'react-native';
+import { Image, View, Text, StyleSheet } from 'react-native';
 
-function Features({ setSectionPositions }) {
+function Features() {
   /* const items = [
     'Adding items with photos',
     'Filtering the closet by category',
@@ -10,13 +10,7 @@ function Features({ setSectionPositions }) {
   ];*/
 
   return (
-    <View
-      style={styles.container}
-      onLayout={(event) => {
-        const y = event.nativeEvent.layout.y;
-        setSectionPositions((prev) => ({ ...prev, features: y }));
-      }}
-    >
+    <View style={styles.container}>
       <View style={styles.glow}>
         <Text style={styles.section}>Features</Text>
       </View>
@@ -31,48 +25,41 @@ function Features({ setSectionPositions }) {
       </View> */}
 
       <View style={[styles.card, styles.cardGlow]}>
-         <Image
-      source={require('../assets/images/AddIcon.jpg')}
-      style={styles.icon}
-      contentFit="contain"
-    />
+        <Image
+          source={require('../assets/images/AddIcon.jpg')}
+          style={styles.icon}
+          contentFit="contain"
+        />
         <Text style={styles.text}>Snap & Add Items</Text>
       </View>
 
-        <View style={[styles.card2, styles.cardGlow]}>
-           <Image
-      source={require('../assets/images/FilterIcon.jpg')}
-      style={styles.icon}
-      contentFit="contain"
-    />
+      <View style={[styles.card2, styles.cardGlow]}>
+        <Image
+          source={require('../assets/images/FilterIcon.jpg')}
+          style={styles.icon}
+          contentFit="contain"
+        />
         <Text style={styles.text}>Closet Search & Filter </Text>
       </View>
 
-
-
- <View style={[styles.card1, styles.cardGlow]}>
-           <Image
-      source={require('../assets/images/TrackingIcon.jpg')}
-      style={styles.icon}
-      contentFit="contain"
-    />
+      <View style={[styles.card, styles.cardGlow]}>
+        <Image
+          source={require('../assets/images/TrackingIcon.jpg')}
+          style={styles.icon}
+          contentFit="contain"
+        />
         <Text style={styles.text}> Wear & Wash Tracking</Text>
       </View>
- 
 
-  <View style={[styles.card2, styles.cardGlow]}>
-           <Image
-      source={require('../assets/images/EditingIcon.jpg')}
-      style={styles.icon}
-      contentFit="contain"
-    />
+      <View style={[styles.card2, styles.cardGlow]}>
+        <Image
+          source={require('../assets/images/EditingIcon.jpg')}
+          style={styles.icon}
+          contentFit="contain"
+        />
         <Text style={styles.text}>Item Management</Text>
       </View>
-
-
     </View>
-
-
   );
 }
 
@@ -91,7 +78,7 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 400, // Keeps the bullet list neatly aligned in the center
   },
- /*  itemText: {
+  /* itemText: {
     flex: 1,
     fontSize: 20,
     lineHeight: 28, // Matched closer to bullet lineHeight for clean alignment
@@ -150,26 +137,25 @@ const styles = StyleSheet.create({
     //gap: 12,     
   },
   card: {
-    flex:1,
-    width:200,
-    height:150,
+    flex: 1,
+    width: 200,
+    height: 150,
   },
-   card2: {
-    flex:1,
-    width:200,
-    height:150,
+  card2: {
+    flex: 1,
+    width: 200,
+    height: 150,
     //marginTop:17,
-   
   },
   text: {
-    fontSize:15,
-    color:"#000",
-    textAlign:"center",
-    fontWeight:'bold',
+    fontSize: 15,
+    color: '#000',
+    textAlign: 'center',
+    fontWeight: 'bold',
   },
   icon: {
-    borderRadius:5,
-    width:100,
-    height:100,
-  }
+    borderRadius: 5,
+    width: 100,
+    height: 100,
+  },
 });

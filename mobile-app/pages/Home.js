@@ -78,6 +78,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#fff',
     fontFamily:'BBHBartle_400Regular',
+    marginTop:60,
   },
    heading: {
     alignSelf:"center",
@@ -85,11 +86,13 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#000',
     fontFamily:'BBHBartle_400Regular',
+    marginTop:60,
   },
    textDark: {
     color: '#fff',
     textAlign:'center',
     paddingBottom:40,
+    fontWeight:"bold",
   },
   text:{
     color: '#000',

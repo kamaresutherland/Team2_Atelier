@@ -11,7 +11,7 @@ const Blank = () => {
    const isDark = theme === 'dark';
 return (
     <View style={[styles.container, isDark ? styles.containerDark : styles.container]}>
-      <MyTabs/> {/* Home Bar */}
+      <MyTabs/>{/* Home Bar */}
     </View>
   );
 };
