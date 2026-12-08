@@ -58,6 +58,7 @@ const passwordRules = (v) => [
  * @returns {Promise<Object>} The backend's response data.
  */
 const signUpWithBackend = async ({ email, password }) => {
+ // console.log('Signing up at', `${API_URL}/auth/signup`);
   const response = await fetch(`${API_URL}/auth/signup`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

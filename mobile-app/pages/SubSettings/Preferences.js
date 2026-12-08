@@ -13,12 +13,12 @@ const Preferences = () => {
   return (
     <View style={[styles.container, isDark && styles.containerDark]}>
       {/* Page title bar */}
-      <View style={[styles.titleBar, isDark ? styles.titleBarDark : styles.titleBarLight]}>
-       {/* <Text style={[styles.heading, isDark && styles.headingDark]}>Preferences</Text> */}
-      </View>
 
       <ScrollView contentContainerStyle={styles.content}>
-        <ThemeToggle />
+        <View style={styles.headerRow}>
+       <Text style={[styles.heading, isDark && styles.headingDark]}>Toggle </Text>
+       <ThemeToggle/> 
+       </View>
       </ScrollView>
     </View>
   );
@@ -27,9 +27,12 @@ const Preferences = () => {
 export {Preferences};
 
 const styles = StyleSheet.create({
-  container: {
+  container: { // overaching container 
     flex: 1,
     backgroundColor: '#fff',
+    width:'100%',
+    alignItems:'center',
+    justifyContent:'center',
   },
   containerDark: {
     backgroundColor: '#091217',
@@ -44,16 +47,17 @@ const styles = StyleSheet.create({
   titleBarDark: { backgroundColor: '#091217' },
   content: {
     padding: 16,
-    alignItems: 'center',
   },
   heading: {
     color: '#000',
-    textAlign: 'center',
+   // textAlign: 'center',
     fontSize: 45,
     fontFamily: 'Manrope_700Bold',
   },
   headingDark: {
     color: '#fff',
+    fontSize: 45,
+    fontFamily: 'Manrope_700Bold',
   },
   text: {
     color: '#000',
@@ -63,5 +67,10 @@ const styles = StyleSheet.create({
   },
   textDark: {
     color: '#fff',
+  },
+   headerRow: {
+    flexDirection: 'row',
+    gap:0,
+    marginTop:40,
   },
 });

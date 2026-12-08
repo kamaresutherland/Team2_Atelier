@@ -102,6 +102,13 @@ export default function LoginScreen({ navigation, route }) {
   const emailRef = useRef(null);
   const passRef = useRef(null);
 
+  /*console.log('LoginScreen opened, API_URL is', API_URL); // tells if you screen opens
+  React.useEffect(() => {
+  fetch(`${API_URL}/`)
+    .then((r) => r.text())
+    .then((t) => console.log('GET from app:', t))
+    .catch((e) => console.log('GET from app failed:', e.message));
+}, []);*/
 
 /*
    const handleLogin = () => {
