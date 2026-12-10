@@ -13,10 +13,11 @@ app.use(express.json({ limit: '10mb' })); // raised limit in case base64 images 
 });*/
 
 app.use('/auth', authRouter);
-app.use('/items', require('./wash-needed'));
-app.use('/items', require('./edit-item'));
-app.use('/items', require('./stats-items'));
-app.use('/items', require('./search-items'));
+app.use('/users', require('./profile'));
+app.use('/items', require('./washNeeded'));
+app.use('/items', require('./editItem'));
+app.use('/items', require('./statsItems'));
+app.use('/items', require('./searchItems'));
 app.use('/items', itemsRouter);
 app.use('/items', require('./wear-status'));
 
