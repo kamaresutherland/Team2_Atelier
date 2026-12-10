@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, ScrollView, StyleSheet,} from 'react-native';
-import { useTheme } from '../../components/ThemeContext';
-import { ThemeToggle } from '../../components/ThemeToggle';
+import { useTheme } from '../../components/theme-context';
+import { ThemeToggle } from '../../components/theme-toggle';
 
 /**
  * Settings page. The only page where the theme can be changed.

@@ -9,8 +9,8 @@ import {
   ScrollView,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import ThemeToggle from './ThemeToggle';
-import {About} from '../components/About';
+import ThemeToggle from './theme-toggle';
+import {About} from './about';
 
 
 //Description: This file contains the Navigation bar that is used on the Landing page such as login, sign up
@@ -24,7 +24,7 @@ const LINKS = [
 ];
 
 
-const Atelier_Text = ({ theme }) => {
+const AtelierText = ({ theme }) => {
   const isDark = theme === 'dark';
 
   return (
@@ -138,7 +138,7 @@ const LandingBar = ({ theme, setTheme, onSelectSection }) => {
   );
 };
 
-export {LandingBar, Atelier_Text};
+export {LandingBar, AtelierText};
 
 const styles = StyleSheet.create({
   text: {

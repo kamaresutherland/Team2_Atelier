@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, ActivityIndicator, StyleSheet, FlatList } from 'react-native';
-import { useTheme } from '../components/ThemeContext';
+import { useTheme } from './theme-context';
 
 const API_KEY = process.env.EXPO_PUBLIC_WEATHER_API_KEY;
 

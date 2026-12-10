@@ -12,8 +12,7 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
-import { useTheme } from '../../components/ThemeContext';
-
+import { useTheme } from '../../components/theme-context';
 import { API_URL } from '../../config';
 
 // Colors for the status badge so worn and dirty items stand out from clean ones.

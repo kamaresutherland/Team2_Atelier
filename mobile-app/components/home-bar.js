@@ -1,11 +1,11 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import { Home } from '../pages/Home';
-import { Wardrobe } from '../pages/Wardrobe';
-import { Stylist } from '../pages/Stylist';
-import { Settings } from '../pages/Settings';
-import { useTheme } from './ThemeContext';
+import { Home } from '../pages/home';
+import { Wardrobe } from '../pages/wardrobe';
+import { Stylist } from '../pages/stylist';
+import { Settings } from '../pages/settings';
+import { useTheme } from './theme-context';
 
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';

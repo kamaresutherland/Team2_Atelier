@@ -1,6 +1,6 @@
 import React from 'react';
 import { TouchableOpacity, Image, StyleSheet, ScrollView, Text} from 'react-native';
-import { useTheme } from './ThemeContext';
+import { useTheme } from './theme-context';
 
 const SUN_ICON = require('../assets/images/sun_icon.png');
 const MOON_ICON = require('../assets/images/moon_icon.png');

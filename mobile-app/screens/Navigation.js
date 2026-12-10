@@ -1,6 +1,6 @@
-import {MyTabs} from "../components/HomeBar";
+import {MyTabs} from "../components/home-bar";
 import { View, StyleSheet } from 'react-native';
-import { useTheme } from '../components/ThemeContext';
+import { useTheme } from '../components/theme-context';
 import React, { useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 

@@ -1,8 +1,8 @@
 import React, { useCallback, useRef } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { Image,Animated,View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
-import { useTheme } from '../components/ThemeContext';
-import { ThemeToggle } from '../components/ThemeToggle';
+import { useTheme } from '../components/theme-context';
+import { ThemeToggle } from '../components/theme-toggle';
 import { useNavigation } from '@react-navigation/native'; 
 
 

@@ -1,10 +1,10 @@
 import React, { useRef } from 'react';
 import { View, ScrollView, StyleSheet, Text } from 'react-native';
-import { useTheme } from '../components/ThemeContext';
-import { LandingBar, Atelier_Text } from '../components/LandingBar';
-import Hero from '../components/Hero';
-import { About } from '../components/About';
-import { Features } from '../components/Features';
+import { useTheme } from '../components/theme-context';
+import { LandingBar, AtelierText } from '../components/landing-bar';
+import Hero from '../components/hero';
+import { About } from '../components/about';
+import { Features } from '../components/features';
 
 /**
  * Landing page. Owns the scroll logic: the nav bar asks it to scroll,
@@ -30,7 +30,7 @@ const LandingScreen = () => {
   return (
     <View style={styles.screen}>
       <ScrollView ref={scrollViewRef}>
-        <Atelier_Text />
+        <AtelierText />
         <LandingBar onSelectSection={scrollToSection} />
         <Hero />
 

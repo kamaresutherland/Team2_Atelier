@@ -11,9 +11,9 @@ import {
   ScrollView,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useTheme } from '../../components/ThemeContext';
+import { useTheme } from '../../components/theme-context';
 import { API_URL } from '../../config';
-import ClosetCameraScreen from '../../screens/ClosetCameraScreen';
+import ClosetCameraScreen from '../../screens/closet-camera-screen';
 
 // Expects navigation to have already picked an image and passed its URL
 // (e.g. from Gavin's ClosetCameraScreen) via route.params.imageUrl.

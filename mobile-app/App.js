@@ -1,5 +1,5 @@
 import React from 'react';
-import { ThemeProvider, useTheme } from './components/ThemeContext';
+import { ThemeProvider, useTheme } from './components/theme-context';
 
 // Imported Fonts 
 import { useFonts } from 'expo-font';
@@ -17,18 +17,18 @@ import { BBHBartle_400Regular } from '@expo-google-fonts/bbh-bartle';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import { LandingScreen } from './screens/LandingScreen';
-import LoginScreen from './screens/LoginScreen';
-import { Blank } from './screens/Navigation';
-import { Home } from './pages/Home';
-import { Wardrobe } from './pages/Wardrobe';
-import { Stylist } from './pages/Stylist';
-import { Settings } from './pages/Settings';
-import { Preferences } from './pages/SubSettings/Preferences';
-import {Profile} from './pages/SubSettings/Profile';
-import SignUpScreen from './screens/NewSignUpScreen';
-import ClosetScreen from './pages/SubWardrobe/ClosetScreen';
-import AddItemScreen from './pages/SubWardrobe/AddItemScreen';
+import { LandingScreen } from './screens/landing-screen';
+import LoginScreen from './screens/login-screen';
+import { Blank } from './screens/navigation';
+import { Home } from './pages/home';
+import { Wardrobe } from './pages/wardrobe';
+import { Stylist } from './pages/stylist';
+import { Settings } from './pages/settings';
+import { Preferences } from './pages/subSettings/Preferences';
+import {Profile} from './pages/subSettings/Profile';
+import SignUpScreen from './screens/new-sign-up-screen';
+import ClosetScreen from './pages/subWardrobe/closet-screen';
+import AddItemScreen from './pages/subWardrobe/add-item-screen';
 //import ClosetCameraScreen from './screens/ClosetCameraScreen';
 
 const Stack = createNativeStackNavigator();

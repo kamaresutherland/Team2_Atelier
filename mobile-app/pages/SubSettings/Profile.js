@@ -1,6 +1,6 @@
 
 import { View, StyleSheet, Text, Image } from 'react-native';
-import { useTheme } from '../../components/ThemeContext';
+import { useTheme } from '../../components/theme-context';
 import React, { useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 

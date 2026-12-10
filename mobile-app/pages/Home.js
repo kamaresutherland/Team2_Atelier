@@ -1,8 +1,8 @@
 import React, { useCallback, useRef } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { Image,Animated, View, Text, ScrollView, StyleSheet } from 'react-native';
-import { useTheme } from '../components/ThemeContext';
-import {WeatherScreen} from '../components/Weather';
+import { useTheme } from '../components/theme-context';
+import {WeatherScreen} from '../components/weather';
 
 
 
